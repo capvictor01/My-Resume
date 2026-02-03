@@ -4,60 +4,248 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Resume</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: minmax(0, 1fr);
+            background: var(--card);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #e2e8f0;
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .contact {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+        }
+
+        .contact a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .summary {
+            margin-top: 20px;
+            padding: 18px;
+            background: #eff6ff;
+            border-radius: 12px;
+            border: 1px solid #dbeafe;
+        }
+
+        section {
+            margin-top: 32px;
+            background: var(--card);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 1.4rem;
+            color: #111827;
+        }
+
+        h3 {
+            margin: 16px 0 8px;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .skills-grid,
+        .projects-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .card {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fbfdff;
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                grid-template-columns: auto minmax(0, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
-    <img src="./images/vci.jpg" alt="A Picture of Victor" height="160">
-    <h1>VICTOR P. MKONDOKWA</h1>
-    <p>Dar Es Salaam, Tanzania</p>
-    <p>Phone: +255747053076  Email: <a href="mailto: vpsquare35@gmail.com">Click to Send Mail</a></p><hr>
-    <p>Experienced Software Developer proficient in [specific languages/tools]. Known for my dedication and strong work ethic, I bring a tireless commitment to every task. Driven by a passion for excellence, I consistently go above and beyond to ensure projects are completed on time and with high quality.</p><hr>
-    <p><h3>POWER SKILLS</h3>
-    <ul>
-    <li>Friendly, adaptable to work on my team</li>
-    <li>Imaginative and Empathetic</li>
-    <li>Feels for other people, gentle and focused</li>
-    <li>Empathetic and helpful in nature</li></ul>
-    </p><hr>
-    <p><h3>TECHNICAL SKILLS</h3><b>Programming languages</b>
-    <ul><li>Java, Javascript, NodeJS, Python</li>
-    <li>HTLM, CSS</li>
-    <li>C Programming, C++</li>
-    <li>Database Management System</li></ul></p><hr>
-    <p><h3>PROJECTS</h3>
-    <dl>
-    <dt><b>Arduino Sanitizer Dispenser</b></dt>
-    <dd>Electronics and Automation.
-        To design and build an automated hand sanitizer dispenser using Arduino
-        Technology
-        Created a sensor-based system for contactless hand sanitation.
-        Improved hygiene in high-traffic areas, showcasing technical skills.</dd><br>
-    <dt><b>Computer website related to climate change</b></dt>
-    <ul>
-    <li>Environmental Science and technology</li>
-    <li>Creating a Computer website that educate and raise awareness about climate change</li>
-    <li>Website will provide comprehensive information on climate change, its causes, impacts and solutions</li>
-    <li>To inform and empower visitors to take action against Climate change, promoting more sustainable and environmentally responsible society.</li>
-    </ul>
-    </dl></p><hr>
-    <p><b>EDUCATION</b>
-    <ul><li>B.Tech. in Computer Science at
-            Lovely Professional University | Phagwara, IN
-    </li>
-    <li>Higher Secondary at
-        St.Joseph's High School | Daressalaam
-    </li></ul></p>
-    <article>
-        <h1>How to be a wizard</h1>
-        <ol>
-          <li>Grow a long, majestic beard.</li>
-          <li>Wear a tall, pointed hat.</li>
-          <li>Have I mentioned the beard?</li>
-        </ol>
-        <a href="./contact/contact.html">Address</a>
+    <main>
+        <section class="hero">
+            <div class="hero-top">
+                <img src="./images/vci.jpg" alt="A Picture of Victor">
+                <div>
+                    <h1>VICTOR P. MKONDOKWA</h1>
+                    <p>Dar Es Salaam, Tanzania</p>
+                    <div class="contact">
+                        <span>Phone: +255747053076</span>
+                        <span>Email: <a href="mailto:vpsquare35@gmail.com">vpsquare35@gmail.com</a></span>
+                    </div>
+                </div>
+            </div>
+            <div class="summary">
+                <h2>Professional Summary</h2>
+                <p>Software Developer with experience in Java, JavaScript, Node.js, Python, and C/C++. Interested in building reliable web and automation solutions, and known for collaboration, empathy, and a strong work ethic.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Power Skills</h2>
+            <ul>
+                <li>Friendly and adaptable to team environments</li>
+                <li>Imaginative, empathetic, and focused</li>
+                <li>Supportive and helpful in collaborative settings</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>Programming Languages</h3>
+                    <ul>
+                        <li>Java, JavaScript, Node.js, Python</li>
+                        <li>HTML, CSS</li>
+                        <li>C, C++</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Databases & Tools</h3>
+                    <ul>
+                        <li>MySQL, SQLite</li>
+                        <li>Git, Linux</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="card">
+                    <h3>Arduino Sanitizer Dispenser</h3>
+                    <ul>
+                        <li>Designed and built an automated hand sanitizer dispenser using Arduino.</li>
+                        <li>Created a sensor-based system for contactless hand sanitation.</li>
+                        <li>Improved hygiene in high-traffic areas, showcasing hardware automation skills.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Climate Change Awareness Website</h3>
+                    <ul>
+                        <li>Developed an educational website focused on climate change awareness.</li>
+                        <li>Presented information on causes, impacts, and solutions in a clear structure.</li>
+                        <li>Encouraged visitors to take action toward more sustainable practices.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <ul>
+                <li>B.Tech. in Computer Science at Lovely Professional University | Phagwara, IN</li>
+                <li>Higher Secondary at St. Joseph's High School | Dar es Salaam</li>
+            </ul>
+        </section>
+
+        <section class="links">
+            <h2>Links</h2>
+            <ul>
+                <li><a href="./contact/contact.html">Address</a></li>
+            </ul>
+        </section>
         <footer>
-          <p>© 2024 CapVictor</p>
+            <p>© <span id="current-year">2024</span> CapVictor</p>
         </footer>
-      </article>
+    </main>
+    <script>
+        const yearTarget = document.getElementById("current-year");
+        if (yearTarget) {
+            yearTarget.textContent = new Date().getFullYear();
+        }
+    </script>
 
 </body>
 </html>
